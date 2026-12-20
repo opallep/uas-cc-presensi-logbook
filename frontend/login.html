@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — LabLog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-frame">
+    <section class="auth-hero">
+      <div class="brand light">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#fff"/>
+          <path d="M12 7h8v2h-1.5v6.2l5.6 9.3A2 2 0 0 1 22.4 27H9.6a2 2 0 0 1-1.7-2.5l5.6-9.3V9H12z" fill="#1F6FEB"/>
+          <path d="M11 21h10l1.8 3H9.2z" fill="#7FB0FF"/>
+        </svg>
+        <div><strong>LabLog</strong><span>Asisten Laboratorium</span></div>
+      </div>
+      <div class="hero-copy">
+        <h1>Presensi & logbook asisten praktikum dalam satu tempat.</h1>
+        <p>Catat kehadiran tiap sesi, tulis materi dan kendala, lalu ajukan untuk diverifikasi koordinator lab.</p>
+        <ul class="hero-points">
+          <li><span>1</span>Asisten mencatat presensi + logbook (Draft)</li>
+          <li><span>2</span>Logbook diajukan ke koordinator</li>
+          <li><span>3</span>Koordinator memverifikasi atau meminta revisi</li>
+        </ul>
+      </div>
+      <p class="hero-foot">Tugas Besar UAS Cloud Computing · Nginx Load Balancer · Docker · Jenkins</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="tabs auth-tabs">
+        <button class="tab active" data-tab="login">Masuk</button>
+        <button class="tab" data-tab="register">Daftar akun asisten</button>
+      </div>
+
+      <form id="form-login" class="auth-form">
+        <h2>Selamat datang kembali</h2>
+        <p class="muted">Masuk dengan NIM (asisten) atau username koordinator.</p>
+        <label>NIM / username <input name="username" autocomplete="username" required autofocus /></label>
+        <label>Password
+          <span class="pw-wrap">
+            <input name="password" type="password" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" aria-label="Tampilkan password">Lihat</button>
+          </span>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+        <p class="auth-switch">Belum punya akun? <a href="#" data-tab="register">Daftar sebagai asisten</a></p>
+      </form>
+
+      <form id="form-register" class="auth-form" hidden>
+        <h2>Buat akun asisten</h2>
+        <p class="muted">Akun koordinator dibuat oleh admin lab.</p>
+        <label>Nama lengkap <input name="nama" autocomplete="name" required /></label>
+        <label>NIM <input name="username" inputmode="numeric" pattern="[0-9]{8,15}" title="NIM 8-15 digit angka" required /></label>
+        <div class="grid-2">
+          <label>Password
+            <span class="pw-wrap">
+              <input name="password" type="password" minlength="6" autocomplete="new-password" required />
+              <button type="button" class="pw-toggle" aria-label="Tampilkan password">Lihat</button>
+            </span>
+          </label>
+          <label>Ulangi password <input name="password2" type="password" minlength="6" autocomplete="new-password" required /></label>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Daftar & masuk</button>
+        <p class="auth-switch">Sudah punya akun? <a href="#" data-tab="login">Masuk</a></p>
+      </form>
+
+      <p class="served auth-served"><span class="dot"></span>Dilayani oleh <code id="handled-by">-</code></p>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="login.js"></script>
+</body>
+</html>

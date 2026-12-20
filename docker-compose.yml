@@ -1,0 +1,45 @@
+name: presensi-logbook
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_PATH: /data/assistant_log.db
+      GUNICORN_WORKERS: 1
+      # Kunci tanda tangan token, SAMA di semua replika -> login berlaku di replika mana pun
+      SECRET_KEY: ${SECRET_KEY:-lablog-uas-cc-ganti-kunci-ini}
+    volumes:
+      - assistant-log-data:/data
+    networks:
+      - app-net
+    expose:
+      - "5000"          # hanya di dalam app-net, TIDAK dipublish ke host
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    name: app-net
+    driver: bridge
+
+volumes:
+  assistant-log-data:
+    name: assistant-log-data
