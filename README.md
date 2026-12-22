@@ -108,3 +108,8 @@ Health Check Verification — terpicu otomatis oleh GitHub Webhook saat push ke 
 REST API Flask dengan endpoint /auth, /attendance, /logs, /stats, dan /health.
 Alur status logbook: Draft → Diajukan → Diverifikasi / Perlu Revisi.
 Login memakai token yang ditandatangani SECRET_KEY bersama, sehingga berlaku di semua replika.
+
+## Frontend (Gabriel Nathan Noel Angelo)
+Antarmuka LabLog dengan HTML, CSS, dan JavaScript (fetch) tanpa framework.
+Halaman: login/daftar, dashboard, presensi, logbook, verifikasi koordinator, dan load balancer.
+Menu Verifikasi hanya tampil untuk akun koordinator.
