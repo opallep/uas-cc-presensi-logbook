@@ -101,7 +101,7 @@ Health Check Verification — terpicu otomatis oleh GitHub Webhook saat push ke 
 
 ## Video Demo
 
-(link video)
+https://drive.google.com/file/d/1KZ8UfrbfTuv4kV5JPHTcvYHzHfd_CsQ6/view?usp=sharing
 
 
 ## Backend (Alexander Maximiliano Sirait)
