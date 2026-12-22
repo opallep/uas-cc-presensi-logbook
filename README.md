@@ -43,6 +43,9 @@ Alur status logbook: `Draft → Diajukan → Diverifikasi`, atau `Diajukan → P
 
 | Method | Endpoint | Keterangan | Kode |
 |---|---|---|---|
+| POST | `/auth/register` | Daftar akun asisten | 201 / 400 |
+| POST | `/auth/login` | Login, mengembalikan token | 200 / 400 / 401 |
+| GET | `/auth/me` | Data akun yang sedang login | 200 / 401 |
 | GET | `/health` | Cek layanan + container_id | 200 / 503 |
 | GET | `/attendance` | Daftar presensi | 200 |
 | POST | `/attendance` | Catat presensi + logbook (status Draft) | 201 / 400 |
