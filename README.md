@@ -102,3 +102,9 @@ Health Check Verification — terpicu otomatis oleh GitHub Webhook saat push ke 
 ## Video Demo
 
 (link video)
+
+
+## Backend (Alexander Maximiliano Sirait)
+REST API Flask dengan endpoint /auth, /attendance, /logs, /stats, dan /health.
+Alur status logbook: Draft → Diajukan → Diverifikasi / Perlu Revisi.
+Login memakai token yang ditandatangani SECRET_KEY bersama, sehingga berlaku di semua replika.
