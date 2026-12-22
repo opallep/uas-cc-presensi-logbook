@@ -8,10 +8,9 @@
 
 | Nama | NIM | Peran |
 |---|---|---|
-| (nama) | (NIM) | Backend REST API |
-| (nama) | (NIM) | Frontend UI |
-| (nama) | (NIM) | Docker / Nginx / k6 |
-| (nama) | (NIM) | Jenkins CI/CD |
+| Ahmad Naufal Romadhon (Ketua) | 101012300081 | Docker / Nginx / k6, Jenkins CI/CD |
+| Alexander Maximiliano Sirait | 101012300323 | Backend REST API |
+| Gabriel Nathan Noel Angelo | 101012300382 | Frontend UI |
 
 **Topik:** No. 5 — Presensi & Logbook Asisten Lab
 
